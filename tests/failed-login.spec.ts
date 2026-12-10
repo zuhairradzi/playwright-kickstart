@@ -5,7 +5,7 @@ import { test, expect } from '@playwright/test';
  * A wrong password shows an error message.
  * When your steps are done, change test.fixme to test, then run: npm test
  */
-test.fixme('failed login: a wrong password shows an error', async ({ page }) => {
+test('failed login: a wrong password shows an error', async ({ page }) => {
   await page.goto('/');
 
   // TODO 1: Type "standard_user" into the Username box.
@@ -17,6 +17,8 @@ test.fixme('failed login: a wrong password shows an error', async ({ page }) => 
   // TODO 4: Check this error text is visible:
   // "Username and password do not match any user in this service"
   // Hint: page.getByText('...')
+  await expect(page.getByText('Username and password do not match any user in this service')).toBeVisible();
+  await expect(page).not.toHaveURL(/inventory\.html/);
 
   // TODO 5: Check we did NOT go to the products page.
   // Hint: await expect(page).not.toHaveURL(/inventory\.html/);

@@ -12,3 +12,8 @@ test('setup check: saucedemo.com opens and shows the right title', async ({ page
   // The browser tab title should be "Swag Labs".
   await expect(page).toHaveTitle('Swag Labs');
 });
+test('make sure the login page is visible', async ({ page }) => {
+  // Open the home page. baseURL in playwright.config.ts fills in the address.
+  await page.goto('/');
+  await expect(page.getByRole('button',{ name: 'Login' })).toBeVisible();
+});
